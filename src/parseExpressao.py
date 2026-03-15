@@ -26,7 +26,7 @@ def printTokenConcluido(tokens):
     print(f"{GREEN}lista concluida -> tokens: {tokens}{RESET}")
 
 def addJson(linha, tokens):
-    output_path = os.path.join("results", "tokens.json")
+    output_path = os.path.join("results", "tokens.txt")
 
     # ler JSON existente
     data = {"entries": []}
