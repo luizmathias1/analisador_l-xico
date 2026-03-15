@@ -1,0 +1,302 @@
+{
+  "entries": [
+    {
+      "line": "(2.0 2.0 +)",
+      "tokens": [
+        "(",
+        "2.0",
+        "2.0",
+        "+",
+        ")"
+      ],
+      "resultado": 4.0,
+      "memoria": ""
+    },
+    {
+      "line": "(10.0 -5.0 +)",
+      "tokens": [
+        "(",
+        "10.0",
+        "-5.0",
+        "+",
+        ")"
+      ],
+      "resultado": 5.0,
+      "memoria": ""
+    },
+    {
+      "line": "(4.0 5.0 *)",
+      "tokens": [
+        "(",
+        "4.0",
+        "5.0",
+        "*",
+        ")"
+      ],
+      "resultado": 20.0,
+      "memoria": ""
+    },
+    {
+      "line": "(20.0 4.0 /)",
+      "tokens": [
+        "(",
+        "20.0",
+        "4.0",
+        "/",
+        ")"
+      ],
+      "resultado": 5.0,
+      "memoria": ""
+    },
+    {
+      "line": "(10.0 3.0 //)",
+      "tokens": [
+        "(",
+        "10.0",
+        "3.0",
+        "//",
+        ")"
+      ],
+      "resultado": 3.0,
+      "memoria": ""
+    },
+    {
+      "line": "(10.0 3.0 %)",
+      "tokens": [
+        "(",
+        "10.0",
+        "3.0",
+        "%",
+        ")"
+      ],
+      "resultado": 1.0,
+      "memoria": ""
+    },
+    {
+      "line": "(2.0 3.0 ^)",
+      "tokens": [
+        "(",
+        "2.0",
+        "3.0",
+        "^",
+        ")"
+      ],
+      "resultado": 8.0,
+      "memoria": ""
+    },
+    {
+      "line": "(2.0 3.0 + 4.0 *)",
+      "tokens": [
+        "(",
+        "2.0",
+        "3.0",
+        "+",
+        "4.0",
+        "*",
+        ")"
+      ],
+      "resultado": 20.0,
+      "memoria": ""
+    },
+    {
+      "line": "(10.0 2.0 3.0 * -)",
+      "tokens": [
+        "(",
+        "10.0",
+        "2.0",
+        "3.0",
+        "*",
+        "-",
+        ")"
+      ],
+      "resultado": 4.0,
+      "memoria": ""
+    },
+    {
+      "line": "(2.0 3.0 ^ 4.0 5.0 + *)",
+      "tokens": [
+        "(",
+        "2.0",
+        "3.0",
+        "^",
+        "4.0",
+        "5.0",
+        "+",
+        "*",
+        ")"
+      ],
+      "resultado": 72.0,
+      "memoria": ""
+    },
+    {
+      "line": "(42.0 VARA)",
+      "tokens": [
+        "(",
+        "42.0",
+        "VARA",
+        ")"
+      ],
+      "resultado": 42.0,
+      "memoria": "VARA"
+    },
+    {
+      "line": "(VARA 8.0 +)",
+      "tokens": [
+        "(",
+        "VARA",
+        "8.0",
+        "+",
+        ")"
+      ],
+      "resultado": 50.0,
+      "memoria": ""
+    },
+    {
+      "line": "(10.0 TESTE)",
+      "tokens": [
+        "(",
+        "10.0",
+        "TESTE",
+        ")"
+      ],
+      "resultado": 10.0,
+      "memoria": "TESTE"
+    },
+    {
+      "line": "(VARA TESTE +)",
+      "tokens": [
+        "(",
+        "VARA",
+        "TESTE",
+        "+",
+        ")"
+      ],
+      "resultado": 52.0,
+      "memoria": ""
+    },
+    {
+      "line": "(1 RES)",
+      "tokens": [
+        "(",
+        "1",
+        "RES",
+        ")"
+      ],
+      "resultado": 52.0,
+      "memoria": ""
+    },
+    {
+      "line": "(2 RES)",
+      "tokens": [
+        "(",
+        "2",
+        "RES",
+        ")"
+      ],
+      "resultado": 52.0,
+      "memoria": ""
+    },
+    {
+      "line": "((2 RES) (1 RES) +)",
+      "tokens": [
+        "(",
+        "(",
+        "2",
+        "RES",
+        ")",
+        "(",
+        "1",
+        "RES",
+        ")",
+        "+",
+        ")"
+      ],
+      "resultado": 52.0,
+      "memoria": ""
+    },
+    {
+      "line": "(100.0 FINAL)",
+      "tokens": [
+        "(",
+        "100.0",
+        "FINAL",
+        ")"
+      ],
+      "resultado": 100.0,
+      "memoria": "FINAL"
+    },
+    {
+      "line": "(FINAL (1 RES) *)",
+      "tokens": [
+        "(",
+        "FINAL",
+        "(",
+        "1",
+        "RES",
+        ")",
+        "*",
+        ")"
+      ],
+      "resultado": 100.0,
+      "memoria": ""
+    },
+    {
+      "line": "(VARA)",
+      "tokens": [
+        "(",
+        "VARA",
+        ")"
+      ],
+      "resultado": 42.0,
+      "memoria": ""
+    },
+    {
+      "line": "(1.0 0.0 /)",
+      "tokens": [
+        "(",
+        "1.0",
+        "0.0",
+        "/",
+        ")"
+      ],
+      "resultado": Infinity,
+      "memoria": ""
+    },
+    {
+      "line": "(1.0 0.0 //)",
+      "tokens": [
+        "(",
+        "1.0",
+        "0.0",
+        "//",
+        ")"
+      ],
+      "resultado": Infinity,
+      "memoria": ""
+    },
+    {
+      "line": "(0.0 0.0 /)",
+      "tokens": [
+        "(",
+        "0.0",
+        "0.0",
+        "/",
+        ")"
+      ],
+      "resultado": NaN,
+      "memoria": ""
+    },
+    {
+      "line": "(1.0 0.0 %)",
+      "tokens": [
+        "(",
+        "1.0",
+        "0.0",
+        "%",
+        ")"
+      ],
+      "resultado": Infinity,
+      "memoria": ""
+    }
+  ]
+}

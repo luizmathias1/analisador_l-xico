@@ -26,7 +26,7 @@ def printTokenConcluido(tokens):
     print(f"{GREEN}lista concluida -> tokens: {tokens}{RESET}")
 
 def addJson(linha, tokens):
-    output_path = os.path.join("results", "tokens.json")
+    output_path = os.path.join("results", "tokens.txt")
 
     # ler JSON existente
     data = {"entries": []}
@@ -160,6 +160,8 @@ def estadoComando(char, lista, tokens, linha, index):
             # Caso nao seja mais letra, salvar o comando 
             tokens.append(lista)
             printTokenConcluido(tokens)
+            global qnt_operandos
+            qnt_operandos += 1 # Comandos especiais e variáveis também são considerados operandos para os operadores
             return estadoInicial(char, "", tokens, linha, index)
 
 def estadoOperador(char, lista, tokens, linha, index):
