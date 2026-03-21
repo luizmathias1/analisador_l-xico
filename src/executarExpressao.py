@@ -42,7 +42,8 @@ def executarExpressao():
         memoria = ''
         ultimo_token_numero = False
         
-        for token in tokens:
+        for tokenObj in tokens:
+            token = tokenObj['token']
             if token in ["+", "-", "*", "/", "//", "%", "^"]:
                 ultimo_token_numero = False
                 if len(pilha) >= 2:
@@ -50,7 +51,8 @@ def executarExpressao():
                     a = pilha.pop()
                     resultado = calcularIEEE754(a, b, token)
                     pilha.append(resultado)
-            elif token == "(": pass
+            elif token == "(":
+                pass
             elif token == ")":
                 if len(pilha) > 1:
                     pilha = [pilha[0]]
