@@ -25,7 +25,7 @@ def printEstado(state_name, char, lista, index, color):
 def printTokenConcluido(tokens):
     print(f"{GREEN}lista concluida -> tokens: {tokens}{RESET}")
 
-def addJson(linha, tokens):
+def addJson(linha, tokens, line_number=None):
     output_path = os.path.join("results", "tokens.txt")
 
     # ler JSON existente
@@ -42,7 +42,7 @@ def addJson(linha, tokens):
                 data = {"entries": []}
 
     # adicionar token na lista
-    data["entries"].append({"line": linha, "tokens": tokens})
+    data["entries"].append({"line_number": line_number, "line": linha, "tokens": tokens})
 
     # adicionar tudo no json
     with open(output_path, "w", encoding="utf-8") as f:
@@ -54,7 +54,7 @@ balance = 0 # Usado para fazer balanceamento de parênteses, incrementa para '('
 # Validar se operadores tem operandos suficientes, caso ((3 4 +) (2 1 -) *), cada resultado se torna um operando para *
 qnt_operandos = 0 
 
-def parseExpressao(linha):
+def parseExpressao(linha, line_number=None):
     print(f'\n-- Processing line "{linha}"')
     global balance, qnt_operandos
     balance, qnt_operandos = 0, 0
@@ -69,12 +69,13 @@ def parseExpressao(linha):
     lista = ""
     index = 0
     
-    while index < len(linha):
-        char = linha[index]
+    # Caso final, coloca um espaco para forçar o processamento do último token
+    while index <= len(linha):
+        char = linha[index] if index < len(linha) else ' '
         estado, lista = estado(char, lista, tokens, linha, index)
         index += 1
 
-    return estadoFinal(tokens, linha)
+    return estadoFinal(tokens, linha, line_number)
 
 def estadoInicial(char, lista, tokens, linha, index):
     # Função auxiliar usada para validar operadores
@@ -90,7 +91,7 @@ def estadoInicial(char, lista, tokens, linha, index):
         return estadoInicial, ""
 
     if char == '(' or char == ')':
-        return estadoParenteses(char, tokens)
+        return estadoParenteses(char, tokens, index)
 
     # Quando ponto, estadoNúmero que irá validar caracter
     if char.isdigit() or char == '.':
@@ -141,7 +142,7 @@ def estadoNumero(char, lista, tokens, linha, index):
         raise ValueError(f"{erroText} sequência inválida tentando formar número falhou, sobrando apenas um: '{lista}'{RESET}")
         
     # Salvar o número completo na lista de tokens, já que o próximo char não é mais parte do número
-    tokens.append(lista)
+    tokens.append({"token": lista, "type": "number", "position": index - len(lista)})
     printTokenConcluido(tokens)
 
     global qnt_operandos
@@ -158,7 +159,7 @@ def estadoComando(char, lista, tokens, linha, index):
             return estadoComando, lista + char
         else:
             # Caso nao seja mais letra, salvar o comando 
-            tokens.append(lista)
+            tokens.append({"token": lista, "type": "command", "position": index - len(lista)})
             printTokenConcluido(tokens)
             global qnt_operandos
             qnt_operandos += 1 # Comandos especiais e variáveis também são considerados operandos para os operadores
@@ -171,14 +172,16 @@ def estadoOperador(char, lista, tokens, linha, index):
     # Checar divisão inteira
     if lista == '/':
         if char == '/':
-             tokens.append('//') 
-             printTokenConcluido(tokens)
-             return estadoInicial, ""
+            tokens.append({"token": '//', "type": "operator", "position": index - 1})
+            printTokenConcluido(tokens)
+            qnt_operandos -= 1
+            return estadoInicial, ""
         else:
-             # Caso não seja, salva divisao real
-             tokens.append('/')
-             printTokenConcluido(tokens)
-             return estadoInicial(char, "", tokens, linha, index)
+            # Caso não seja, salva divisao real
+            tokens.append({"token": '/', "type": "operator", "position": index - 1})
+            printTokenConcluido(tokens)
+            qnt_operandos -= 1
+            return estadoInicial(char, "", tokens, linha, index)
 
     if lista == "":
         if char == '/':
@@ -187,7 +190,7 @@ def estadoOperador(char, lista, tokens, linha, index):
             
         # Demais operadores
         if char in "+-*^%":
-            tokens.append(char)
+            tokens.append({"token": char, "type": "operator", "position": index})
             printTokenConcluido(tokens)
 
             # Operador consome 2 operandos e gera 1 resultado, então decrementa 1 do total de operandos
@@ -197,7 +200,7 @@ def estadoOperador(char, lista, tokens, linha, index):
 
     raise ValueError(f"{erroText} erro lendo '{char}' ou lista '{lista}' indexado em {index}{RESET}")
 
-def estadoParenteses(char, tokens):
+def estadoParenteses(char, tokens, index):
     if len(tokens) == 0 and char == ')':
         raise ValueError(f"{erroText} parêntese de fechamento ')' no inicio da linha{RESET}")
 
@@ -205,16 +208,16 @@ def estadoParenteses(char, tokens):
     if char == '(': balance += 1
     elif char == ')': balance -= 1
        
-    tokens.append(char)
+    tokens.append({"token": char, "type": "parenthesis", "position": index})
     printTokenConcluido(tokens)
     return estadoInicial, ""
 
-def estadoFinal(tokens, linha):
+def estadoFinal(tokens, linha, line_number=None):
     if not tokens: raise ValueError(f"{erroText} expressão vazia ou malformada, nenhum tokeIn reconhecido{RESET}")
     
     global balance
     if balance != 0: raise ValueError(f"{erroText} parênteses mal balanceados{RESET}")
 
     print(f"{GREEN}Adicionando tokens ao JSON...{RESET}")
-    addJson(linha, tokens)
+    addJson(linha, tokens, line_number)
     return tokens

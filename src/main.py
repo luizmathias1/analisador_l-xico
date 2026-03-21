@@ -38,7 +38,7 @@ def main(argv=None):
     for idx, linha in enumerate(linhas, start=1):
         if not linha.strip(): continue
 
-        try: parseExpressao.parseExpressao(linha)
+        try: parseExpressao.parseExpressao(linha, idx)
         except Exception as e:
             print(f"Linha {idx}: erro ao analisar: {e}")
             continue
