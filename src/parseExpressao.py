@@ -5,8 +5,7 @@
 # salva o token "1.0", volta pro estado inicial, recebe o +, reconhece como operador e salva o token "+", volta pro estado inicial 
 # e termina a leitura da linha.
 
-import json
-import os
+from utils import addJson
 
 # -- Informações para Debug --
 RESET = "\033[0m"
@@ -24,29 +23,6 @@ def printEstado(state_name, char, lista, index, color):
 
 def printTokenConcluido(tokens):
     print(f"{GREEN}lista concluida -> tokens: {tokens}{RESET}")
-
-def addJson(linha, tokens, line_number=None):
-    output_path = os.path.join("results", "tokens.txt")
-
-    # ler JSON existente
-    data = {"entries": []}
-    if os.path.exists(output_path):
-        with open(output_path, "r", encoding="utf-8") as f:
-            try:
-                content = json.load(f)
-                if isinstance(content, dict) and "entries" in content:
-                    data = content
-                else:
-                    data = {"entries": []}
-            except json.JSONDecodeError:
-                data = {"entries": []}
-
-    # adicionar token na lista
-    data["entries"].append({"line_number": line_number, "line": linha, "tokens": tokens})
-
-    # adicionar tudo no json
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
 
 # -- Execução principal --
 balance = 0 # Usado para fazer balanceamento de parênteses, incrementa para '(' e decrementa para ')'

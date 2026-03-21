@@ -1,12 +1,7 @@
 import json
 import os
 import math
-
-def ler_json():
-    output_path = os.path.join("results", "tokens.txt")
-    with open(output_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    return data["entries"]
+from utils import ler_json
 
 def calcularIEEE754(a, b, operador):
     #Regra para norma IEEE 754(float 64 bits):
